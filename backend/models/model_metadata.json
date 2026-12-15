@@ -1,0 +1,417 @@
+{
+  "model_version": "rf-iadps-20261215-053941",
+  "trained_at": "2026-12-15T05:39:41.867105+00:00",
+  "training_status": "TRAINED_ON_MEASURED_DATA",
+  "dataset_path": "/mnt/c/Users/User/.gemini/antigravity/scratch/iadps/backend/datasets/measured_workload_dataset.csv",
+  "total_samples": 120,
+  "gpu_measured_samples": 96,
+  "seed": 42,
+  "leakage_prevention": "Stratified 70/15/15 train/val/test split performed prior to fitting StandardScaler & RandomForest estimators.",
+  "models": {
+    "cpu_time_regressor": {
+      "algorithm": "RandomForestRegressor",
+      "status": "trained",
+      "metrics": {
+        "train_samples": 84,
+        "val_samples": 18,
+        "test_samples": 18,
+        "val_mae_ms": 6.609,
+        "mae_ms": 14.5254,
+        "rmse_ms": 41.4648,
+        "r2_score": 0.3147,
+        "feature_importances": [
+          {
+            "feature": "data_transfer_mb",
+            "label": "PCIe Transfer Volume (MB)",
+            "importance": 0.47933
+          },
+          {
+            "feature": "compute_intensity",
+            "label": "Compute Intensity",
+            "importance": 0.30467
+          },
+          {
+            "feature": "memory_mb",
+            "label": "Memory Footprint (MB)",
+            "importance": 0.09891
+          },
+          {
+            "feature": "input_size",
+            "label": "Input Dimension",
+            "importance": 0.02492
+          },
+          {
+            "feature": "cpu_utilization_pct",
+            "label": "CPU Utilization (%)",
+            "importance": 0.02125
+          },
+          {
+            "feature": "batch_size",
+            "label": "Batch Size",
+            "importance": 0.01771
+          },
+          {
+            "feature": "deadline_ms",
+            "label": "Deadline (ms)",
+            "importance": 0.01575
+          },
+          {
+            "feature": "gpu_utilization_pct",
+            "label": "GPU Utilization (%)",
+            "importance": 0.01434
+          },
+          {
+            "feature": "iterations",
+            "label": "Iterations",
+            "importance": 0.00872
+          },
+          {
+            "feature": "target_latency_ms",
+            "label": "Target Latency (ms)",
+            "importance": 0.00502
+          },
+          {
+            "feature": "workload_type_enc",
+            "label": "Workload Type",
+            "importance": 0.00335
+          },
+          {
+            "feature": "service_class_enc",
+            "label": "Service Class",
+            "importance": 0.00329
+          },
+          {
+            "feature": "gpu_free_memory_mb",
+            "label": "GPU Free VRAM (MB)",
+            "importance": 0.002
+          },
+          {
+            "feature": "gpu_compatible_int",
+            "label": "GPU Compatibility",
+            "importance": 0.00074
+          },
+          {
+            "feature": "cpu_queue_depth",
+            "label": "CPU Queue Depth",
+            "importance": 0.0
+          },
+          {
+            "feature": "gpu_queue_depth",
+            "label": "GPU Queue Depth",
+            "importance": 0.0
+          }
+        ]
+      }
+    },
+    "gpu_time_regressor": {
+      "algorithm": "RandomForestRegressor",
+      "status": "trained",
+      "metrics": {
+        "train_samples": 67,
+        "val_samples": 14,
+        "test_samples": 15,
+        "val_mae_ms": 1.0333,
+        "mae_ms": 1.2872,
+        "rmse_ms": 1.7983,
+        "r2_score": 0.0535,
+        "feature_importances": [
+          {
+            "feature": "data_transfer_mb",
+            "label": "PCIe Transfer Volume (MB)",
+            "importance": 0.38445
+          },
+          {
+            "feature": "compute_intensity",
+            "label": "Compute Intensity",
+            "importance": 0.2622
+          },
+          {
+            "feature": "memory_mb",
+            "label": "Memory Footprint (MB)",
+            "importance": 0.17532
+          },
+          {
+            "feature": "iterations",
+            "label": "Iterations",
+            "importance": 0.04593
+          },
+          {
+            "feature": "gpu_utilization_pct",
+            "label": "GPU Utilization (%)",
+            "importance": 0.04346
+          },
+          {
+            "feature": "deadline_ms",
+            "label": "Deadline (ms)",
+            "importance": 0.02672
+          },
+          {
+            "feature": "input_size",
+            "label": "Input Dimension",
+            "importance": 0.01898
+          },
+          {
+            "feature": "batch_size",
+            "label": "Batch Size",
+            "importance": 0.01485
+          },
+          {
+            "feature": "cpu_utilization_pct",
+            "label": "CPU Utilization (%)",
+            "importance": 0.01292
+          },
+          {
+            "feature": "target_latency_ms",
+            "label": "Target Latency (ms)",
+            "importance": 0.00618
+          },
+          {
+            "feature": "gpu_free_memory_mb",
+            "label": "GPU Free VRAM (MB)",
+            "importance": 0.00436
+          },
+          {
+            "feature": "service_class_enc",
+            "label": "Service Class",
+            "importance": 0.00301
+          },
+          {
+            "feature": "workload_type_enc",
+            "label": "Workload Type",
+            "importance": 0.00163
+          },
+          {
+            "feature": "gpu_compatible_int",
+            "label": "GPU Compatibility",
+            "importance": 0.0
+          },
+          {
+            "feature": "cpu_queue_depth",
+            "label": "CPU Queue Depth",
+            "importance": 0.0
+          },
+          {
+            "feature": "gpu_queue_depth",
+            "label": "GPU Queue Depth",
+            "importance": 0.0
+          }
+        ]
+      }
+    },
+    "priority_agent": {
+      "algorithm": "RandomForestClassifier",
+      "status": "trained",
+      "metrics": {
+        "classes": [
+          "High",
+          "Low",
+          "Medium"
+        ],
+        "train_samples": 84,
+        "val_samples": 18,
+        "test_samples": 18,
+        "val_accuracy": 1.0,
+        "accuracy": 1.0,
+        "precision_weighted": 1.0,
+        "recall_weighted": 1.0,
+        "f1_weighted": 1.0,
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            7
+          ]
+        ],
+        "feature_importances": [
+          {
+            "feature": "target_latency_ms",
+            "label": "Target Latency (ms)",
+            "importance": 0.42524
+          },
+          {
+            "feature": "service_class_enc",
+            "label": "Service Class",
+            "importance": 0.19255
+          },
+          {
+            "feature": "deadline_ms",
+            "label": "Deadline (ms)",
+            "importance": 0.15609
+          },
+          {
+            "feature": "workload_type_enc",
+            "label": "Workload Type",
+            "importance": 0.04437
+          },
+          {
+            "feature": "data_transfer_mb",
+            "label": "PCIe Transfer Volume (MB)",
+            "importance": 0.03462
+          },
+          {
+            "feature": "memory_mb",
+            "label": "Memory Footprint (MB)",
+            "importance": 0.03436
+          },
+          {
+            "feature": "cpu_utilization_pct",
+            "label": "CPU Utilization (%)",
+            "importance": 0.03088
+          },
+          {
+            "feature": "compute_intensity",
+            "label": "Compute Intensity",
+            "importance": 0.024
+          },
+          {
+            "feature": "gpu_utilization_pct",
+            "label": "GPU Utilization (%)",
+            "importance": 0.015
+          },
+          {
+            "feature": "batch_size",
+            "label": "Batch Size",
+            "importance": 0.01074
+          },
+          {
+            "feature": "input_size",
+            "label": "Input Dimension",
+            "importance": 0.00928
+          },
+          {
+            "feature": "iterations",
+            "label": "Iterations",
+            "importance": 0.00837
+          },
+          {
+            "feature": "gpu_compatible_int",
+            "label": "GPU Compatibility",
+            "importance": 0.00757
+          },
+          {
+            "feature": "gpu_free_memory_mb",
+            "label": "GPU Free VRAM (MB)",
+            "importance": 0.00695
+          },
+          {
+            "feature": "cpu_queue_depth",
+            "label": "CPU Queue Depth",
+            "importance": 0.0
+          },
+          {
+            "feature": "gpu_queue_depth",
+            "label": "GPU Queue Depth",
+            "importance": 0.0
+          }
+        ]
+      }
+    },
+    "latency_sensitivity_agent": {
+      "algorithm": "RandomForestClassifier",
+      "status": "trained",
+      "metrics": {
+        "train_samples": 84,
+        "val_samples": 18,
+        "test_samples": 18,
+        "val_accuracy": 1.0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "feature_importances": [
+          {
+            "feature": "target_latency_ms",
+            "label": "Target Latency (ms)",
+            "importance": 0.4158
+          },
+          {
+            "feature": "service_class_enc",
+            "label": "Service Class",
+            "importance": 0.36077
+          },
+          {
+            "feature": "deadline_ms",
+            "label": "Deadline (ms)",
+            "importance": 0.06143
+          },
+          {
+            "feature": "workload_type_enc",
+            "label": "Workload Type",
+            "importance": 0.04565
+          },
+          {
+            "feature": "memory_mb",
+            "label": "Memory Footprint (MB)",
+            "importance": 0.04275
+          },
+          {
+            "feature": "data_transfer_mb",
+            "label": "PCIe Transfer Volume (MB)",
+            "importance": 0.02659
+          },
+          {
+            "feature": "cpu_utilization_pct",
+            "label": "CPU Utilization (%)",
+            "importance": 0.01337
+          },
+          {
+            "feature": "compute_intensity",
+            "label": "Compute Intensity",
+            "importance": 0.00983
+          },
+          {
+            "feature": "iterations",
+            "label": "Iterations",
+            "importance": 0.00719
+          },
+          {
+            "feature": "input_size",
+            "label": "Input Dimension",
+            "importance": 0.00542
+          },
+          {
+            "feature": "gpu_compatible_int",
+            "label": "GPU Compatibility",
+            "importance": 0.00447
+          },
+          {
+            "feature": "gpu_free_memory_mb",
+            "label": "GPU Free VRAM (MB)",
+            "importance": 0.00353
+          },
+          {
+            "feature": "gpu_utilization_pct",
+            "label": "GPU Utilization (%)",
+            "importance": 0.00217
+          },
+          {
+            "feature": "batch_size",
+            "label": "Batch Size",
+            "importance": 0.00103
+          },
+          {
+            "feature": "cpu_queue_depth",
+            "label": "CPU Queue Depth",
+            "importance": 0.0
+          },
+          {
+            "feature": "gpu_queue_depth",
+            "label": "GPU Queue Depth",
+            "importance": 0.0
+          }
+        ]
+      }
+    }
+  }
+}
